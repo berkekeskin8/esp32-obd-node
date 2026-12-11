@@ -8,7 +8,7 @@ OBD-II PIDs inside CAN frames.
 
 ## Current progress
 - [x] Read potentiometer via ADC1 (GPIO34)
-- [ ] Map raw ADC values to physical units
+- [x] Map raw ADC values to physical units
 - [ ] CAN frame struct + OBD-II PID encoding/decoding
 - [ ] OLED dashboard + overheat warning
 - [ ] Real CAN bus with ESP32 TWAI + SN65HVD230 transceiver
