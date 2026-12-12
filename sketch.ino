@@ -35,9 +35,18 @@ void loop() {
       rpmFrame.data[i] = 0;
       i++;
     }
-    Serial.print(rpmFrame.data[3], HEX);
-    Serial.print(" ");
-    Serial.println(rpmFrame.data[4], HEX);
+    Serial.print(rpmFrame.id, HEX);
+    Serial.print(" [");
+    Serial.print(rpmFrame.dlc);
+    Serial.print("] ");
+    for(int i = 0;i < 8;i++){
+      if (rpmFrame.data[i] < 0x10) {
+          Serial.print("0");
+      }
+      Serial.print(rpmFrame.data[i], HEX);
+      Serial.print(" ");
+    }
+    Serial.println();
     int rawTemp = analogRead(TEMP_PIN);
     int celcius = (long)rawTemp * 180/4095 - 40;
     int rawSpeed = analogRead(SPEED_PIN);
