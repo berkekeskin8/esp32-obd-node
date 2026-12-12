@@ -12,7 +12,8 @@ OBD-II PIDs inside CAN frames.
 - [x] Read 3 sensors: RPM (GPIO34), coolant temp (GPIO35), speed (GPIO32)
 - [x] Map raw ADC values to physical units (0–8000 rpm, -40–140 °C, 0–250 km/h)
 - [x] Non-blocking timing with millis()
-- [ ] CAN frame struct + OBD-II PID encoding/decoding
+- [x] CAN frame struct + RPM encoding (OBD-II PID 0x0C)
+- [ ] Encode coolant temp (PID 0x05) and speed (PID 0x0D), move encoding into functions
 - [ ] OLED dashboard + overheat warning
 - [ ] Real CAN bus with ESP32 TWAI + SN65HVD230 transceiver
 ## Simulation
