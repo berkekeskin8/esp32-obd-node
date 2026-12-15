@@ -14,6 +14,7 @@ OBD-II PIDs inside CAN frames.
 - [x] Non-blocking timing with millis()
 - [x] CAN frame struct + RPM encoding (OBD-II PID 0x0C)
 - [x] Encode coolant temp (PID 0x05) and speed (PID 0x0D), move encoding into functions
+- [x] Decode functions + round-trip test (encode → decode → compare)
 - [ ] OLED dashboard + overheat warning
 - [ ] Real CAN bus with ESP32 TWAI + SN65HVD230 transceiver
 
