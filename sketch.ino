@@ -51,6 +51,24 @@ void encodeSpeed(CanFrame *frame, int speed) {
   }
 }
 
+int decodeRpm(const CanFrame *frame) {
+  uint16_t raw = (frame->data[3] << 8) | frame->data[4];
+  int rpm = raw / 4;
+  return rpm;
+}
+
+int decodeTemp(const CanFrame *frame) {
+  uint8_t raw = frame->data[3];
+  int temp = raw - 40;
+  return temp;
+}
+
+int decodeSpeed(const CanFrame *frame) {
+  uint8_t raw = frame->data[3];
+  int speed = raw;
+  return speed;
+}
+
 
 
 void printFrame(const CanFrame *frame) {
@@ -89,6 +107,29 @@ void loop() {
     encodeRpm(&rpmFrame, rpm);
     encodeTemp(&tempFrame, celsius);
     encodeSpeed(&speedFrame, speed);
+
+      
+    int rpmBack   = decodeRpm(&rpmFrame);
+    int tempBack  = decodeTemp(&tempFrame);
+    int speedBack = decodeSpeed(&speedFrame);
+
+    if (rpmBack == rpm) {
+      Serial.println("RPM OK");
+    } else {
+      Serial.println("RPM FAIL");
+    }
+
+    if (tempBack == celsius) {
+      Serial.println("TEMP OK");
+    } else {
+      Serial.println("TEMP FAIL");
+    }
+
+    if (speedBack == speed) {
+      Serial.println("SPEED OK");
+    } else {
+      Serial.println("SPEED FAIL");
+    }
 
     
     Serial.print("RPM: ");
